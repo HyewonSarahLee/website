@@ -1,0 +1,222 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* Background decoration */
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .18;
+}
+
+.blob-1 {
+  width: 600px; height: 600px;
+  background: var(--navy);
+  top: -100px; right: -100px;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  width: 400px; height: 400px;
+  background: var(--teal);
+  bottom: -80px; left: -80px;
+  animation: drift 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.08); }
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--gray) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gray) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: .3;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 96px;
+  padding-bottom: 6rem;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: .75rem;
+  animation: fadeUp .6s var(--ease) both;
+}
+
+.hero-name {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--navy);
+  letter-spacing: -.02em;
+  animation: fadeUp .6s .1s var(--ease) both;
+}
+
+.hero-role {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--dark);
+  margin: 1rem 0 1.5rem;
+  height: 2.4rem;
+  overflow: hidden;
+  animation: fadeUp .6s .2s var(--ease) both;
+}
+
+.hero-role span {
+  display: inline-block;
+  transition: opacity .4s, transform .4s var(--ease);
+}
+
+.hero-role span.fade-out {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.hero-bio {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #555;
+  max-width: 560px;
+  margin-bottom: 2.5rem;
+  animation: fadeUp .6s .3s var(--ease) both;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3.5rem;
+  animation: fadeUp .6s .4s var(--ease) both;
+}
+
+.btn-primary {
+  padding: .9rem 2rem;
+  background: var(--navy);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.btn-primary:hover {
+  background: var(--teal);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  padding: .9rem 2rem;
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  font-family: var(--font);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Stats */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeUp .6s .5s var(--ease) both;
+}
+
+.stat { text-align: left; }
+
+.stat-num {
+  display: block;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #888;
+  margin-top: .25rem;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--gray);
+}
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.scroll-arrow {
+  display: block;
+  width: 24px; height: 24px;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  transform: rotate(45deg);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .hero-content { padding-top: 80px; }
+  .hero-stats { gap: 1.2rem; }
+  .stat-num { font-size: 1.5rem; }
+}

@@ -1,0 +1,104 @@
+.about {
+  padding: 8rem 0;
+  background: var(--off);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-top: 1.25rem;
+}
+
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 2rem;
+}
+
+.pill {
+  padding: .35rem .9rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: var(--white);
+  color: var(--navy);
+  border: 1.5px solid var(--navy);
+}
+
+.edu-list { display: flex; flex-direction: column; gap: 1.5rem; margin-top: .75rem; }
+
+.edu-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border-left: 4px solid var(--teal);
+  transition: transform .2s var(--ease), box-shadow .2s;
+}
+
+.edu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(40,75,99,.1);
+}
+
+.edu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.edu-school {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.edu-period {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.edu-degree {
+  font-size: .88rem;
+  color: #666;
+  margin: .5rem 0 .75rem;
+  line-height: 1.5;
+}
+
+.edu-courses {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+
+.edu-courses li {
+  font-size: .8rem;
+  color: #888;
+  padding-left: 1rem;
+  position: relative;
+}
+
+.edu-courses li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+}
+
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+}

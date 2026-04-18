@@ -1,0 +1,199 @@
+.skills {
+  padding: 8rem 0;
+  background: var(--off);
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+  align-items: center;
+}
+
+/* ── Table ── */
+.skills-table-wrap {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 24px rgba(40,75,99,.08);
+}
+
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.skills-table thead tr {
+  border-bottom: 2px solid var(--gray);
+}
+
+.skills-table th {
+  padding: .6rem .75rem;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #aaa;
+  text-align: left;
+}
+
+.col-skill { width: 44%; }
+.col-val   { width: 28%; }
+
+.target-col  { color: #e05a50 !important; }
+.current-col { color: var(--teal) !important; }
+
+.th-icon { margin-right: .3rem; font-size: .85rem; }
+.target-icon  { color: #e05a50; }
+.current-icon { color: var(--teal); }
+
+/* Rows */
+.skill-row {
+  border-bottom: 1px solid var(--gray);
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.skill-row:last-child { border-bottom: none; }
+
+.skill-row.hovered {
+  background: rgba(60,110,113,.05);
+}
+
+.skill-row.selected {
+  background: rgba(40,75,99,.08);
+}
+
+.skill-row.selected .cell-name {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.cell-name {
+  padding: .75rem .75rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--dark);
+  transition: color .15s, font-weight .15s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+}
+
+.row-arrow {
+  font-size: .8rem;
+  color: #bbb;
+  transition: color .15s, transform .2s;
+}
+
+.skill-row.selected .row-arrow {
+  color: var(--navy);
+  transform: rotate(0deg);
+}
+
+.th-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin-right: .3rem;
+  vertical-align: middle;
+}
+
+.target-dot-th  { background: #e05a50; }
+.current-dot-th { background: var(--teal); }
+
+.cell-val {
+  padding: .75rem .75rem;
+}
+
+.val-group {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.val-num {
+  font-size: .8rem;
+  font-weight: 800;
+  min-width: 1.4rem;
+}
+
+.target-num  { color: #e05a50; }
+.current-num { color: var(--teal); }
+
+.mini-bar-track {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--gray);
+  overflow: hidden;
+}
+
+.mini-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width .4s var(--ease);
+}
+
+/* Legend below table */
+.table-legend {
+  display: flex;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  margin-top: .5rem;
+  border-top: 1px solid var(--gray);
+}
+
+.leg {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.leg span {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+.target-leg  { color: #e05a50; }
+.current-leg { color: var(--teal); }
+.hint-leg    { color: #bbb; font-style: italic; font-weight: 500; }
+.target-leg  span { background: #e05a50; }
+.current-leg span { background: var(--teal); }
+
+/* ── Radar column ── */
+.radar-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Cert banner ── */
+.cert-banner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+.cert-title { font-size: .95rem; font-weight: 800; margin-bottom: .2rem; }
+.cert-sub   { font-size: .8rem; color: rgba(255,255,255,.55); }
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}

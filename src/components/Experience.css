@@ -1,0 +1,117 @@
+.experience {
+  padding: 8rem 0;
+  background: var(--white);
+}
+
+.exp-layout {
+  display: flex;
+  gap: 3rem;
+  margin-top: 3rem;
+  align-items: flex-start;
+}
+
+.exp-tabs {
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  border-left: 2px solid var(--gray);
+}
+
+.exp-tabs button {
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  margin-left: -2px;
+  padding: .75rem 1.25rem;
+  text-align: left;
+  font-family: var(--font);
+  font-size: .85rem;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+  white-space: nowrap;
+}
+
+.exp-tabs button.active,
+.exp-tabs button:hover {
+  color: var(--teal);
+  border-left-color: var(--teal);
+  background: rgba(60,110,113,.05);
+}
+
+.exp-panel {
+  flex: 1;
+  animation: fadeIn .3s var(--ease);
+}
+
+.exp-header {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: .25rem;
+}
+
+.exp-at { font-weight: 500; color: var(--teal); }
+.exp-at strong { color: var(--teal); }
+
+.exp-period {
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: #aaa;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.exp-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+
+.exp-bullets li {
+  font-size: .95rem;
+  line-height: 1.7;
+  color: #555;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.exp-bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: .9rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 700px) {
+  .exp-layout { flex-direction: column; gap: 1.5rem; }
+
+  .exp-tabs {
+    flex-direction: row;
+    border-left: none;
+    border-bottom: 2px solid var(--gray);
+    overflow-x: auto;
+  }
+
+  .exp-tabs button {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    margin-left: 0;
+    margin-bottom: -2px;
+    padding: .6rem 1rem;
+  }
+
+  .exp-tabs button.active,
+  .exp-tabs button:hover {
+    border-left-color: transparent;
+    border-bottom-color: var(--teal);
+  }
+}

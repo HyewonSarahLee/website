@@ -1,0 +1,70 @@
+.contact {
+  background: var(--white);
+}
+
+.contact-inner {
+  padding: 8rem 0 5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contact-title { margin-bottom: 1rem; }
+
+.contact-desc {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #666;
+  max-width: 520px;
+  margin-bottom: 2rem;
+}
+
+.contact-email {
+  display: inline-block;
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 800;
+  color: var(--navy);
+  border-bottom: 3px solid var(--teal);
+  padding-bottom: .15rem;
+  margin-bottom: 3rem;
+  transition: color .2s;
+}
+
+.contact-email:hover { color: var(--teal); }
+
+.contact-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1.25rem;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--navy);
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.contact-link:hover {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.footer {
+  border-top: 1px solid var(--gray);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.footer p {
+  font-size: .8rem;
+  color: #aaa;
+  font-weight: 500;
+}

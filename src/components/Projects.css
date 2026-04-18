@@ -1,0 +1,158 @@
+.projects {
+  padding: 8rem 0;
+  background: var(--dark);
+}
+
+.projects .section-label { color: var(--teal); }
+.projects .section-title { color: var(--white); }
+
+.projects-scroll {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 1.5rem;
+  /* extend flush to section edges so cards reach the container padding */
+  margin-left: -2rem;
+  margin-right: -2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* hide scrollbar but keep it functional */
+.projects-scroll::-webkit-scrollbar { height: 4px; }
+.projects-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,.05); border-radius: 2px; }
+.projects-scroll::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+.project-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: transform .3s var(--ease), border-color .3s, background .3s;
+  cursor: default;
+  /* fixed card size so they sit side-by-side */
+  flex: 0 0 360px;
+  scroll-snap-align: start;
+}
+
+.project-card.hovered {
+  transform: translateY(-6px);
+  border-color: var(--card-color);
+  background: rgba(255,255,255,.07);
+}
+
+.project-card::before {
+  content: '';
+  display: block;
+  width: 40px; height: 4px;
+  border-radius: 2px;
+  background: var(--card-color);
+  transition: width .3s var(--ease);
+}
+
+.project-card.hovered::before { width: 80px; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.card-tag {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.card-period {
+  font-size: .72rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.4);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.card-subtitle {
+  font-size: .85rem;
+  font-weight: 600;
+  color: rgba(255,255,255,.6);
+  margin-top: -.5rem;
+}
+
+.card-desc {
+  font-size: .88rem;
+  line-height: 1.7;
+  color: rgba(255,255,255,.55);
+}
+
+.card-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  flex: 1;
+}
+
+.card-bullets li {
+  font-size: .82rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,.5);
+  padding-left: 1.2rem;
+  position: relative;
+}
+
+.card-bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--card-color);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: .5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.card-tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+
+.tool-badge {
+  padding: .2rem .6rem;
+  border-radius: 4px;
+  font-size: .7rem;
+  font-weight: 700;
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.6);
+}
+
+.card-highlight {
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--card-color);
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .project-card { flex: 0 0 85vw; }
+}

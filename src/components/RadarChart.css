@@ -1,0 +1,77 @@
+.radar-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  overflow: visible;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Grid */
+.radar-ring {
+  fill: rgba(255,255,255,.6);
+  stroke: #c5d4dc;
+  stroke-width: 1;
+}
+
+.radar-ring-num {
+  font-family: var(--font);
+  font-size: 8px;
+  font-weight: 600;
+  fill: #bbb;
+}
+
+/* Axis lines */
+.radar-axis-line {
+  stroke: #c5d4dc;
+  stroke-width: 1;
+  transition: stroke .2s, stroke-width .2s;
+}
+
+.radar-axis-line.active {
+  stroke: var(--navy);
+  stroke-width: 2;
+}
+
+/* Data polygons */
+.radar-poly {
+  stroke-width: 2;
+  transition: opacity .2s;
+}
+
+.radar-poly.target {
+  fill: rgba(224, 90, 80, 0.2);
+  stroke: #e05a50;
+}
+
+.radar-poly.current {
+  fill: rgba(60, 110, 113, 0.25);
+  stroke: var(--teal);
+}
+
+/* Dots */
+.radar-dot {
+  transition: r .2s, filter .2s;
+}
+
+.target-dot  { fill: #e05a50; stroke: #fff; stroke-width: 1.5; }
+.current-dot { fill: var(--teal); stroke: #fff; stroke-width: 1.5; }
+
+.radar-dot.active {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+/* Axis labels */
+.radar-axis-label {
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 600;
+  fill: #888;
+  transition: fill .2s, font-size .15s;
+}
+
+.radar-axis-label.active {
+  fill: var(--navy);
+  font-weight: 800;
+  font-size: 11px;
+}

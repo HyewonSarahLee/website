@@ -4,7 +4,7 @@
   Option A — Image slides (recommended for PPT exports)
     1. Export each PPT slide as PNG: File → Export → PNG, one per slide
     2. Drop the files into  public/slides/<folder>/
-    3. Reference them as  { type: 'image', src: '/slides/<folder>/slide-01.png' }
+    3. Reference them as  { type: 'image', src: 'slides/<folder>/slide-01.png' }
 
   Option B — Google Slides embed
     1. File → Share → Publish to web → Embed
@@ -23,8 +23,8 @@ const presentations = [
       'Complete brand identity deck for ValidateU — a marketing research agency built for student founders. Covers ICP synthesis, mood board, and research methodology.',
     slides: [
       // Replace these with your actual exported slide images:
-      // { type: 'image', src: '/slides/validateu/slide-01.png' },
-      // { type: 'image', src: '/slides/validateu/slide-02.png' },
+      // { type: 'image', src: 'slides/validateu/slide-01.png' },
+      // { type: 'image', src: 'slides/validateu/slide-02.png' },
       // Or a Google Slides embed:
       // { type: 'embed', url: 'https://docs.google.com/presentation/d/XXXXX/embed?start=false&loop=false' },
       { type: 'placeholder', label: 'Cover — ValidateU Brand Deck',        index: 1 },

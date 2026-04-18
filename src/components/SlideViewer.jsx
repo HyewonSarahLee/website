@@ -1,4 +1,5 @@
 import { useEffect, useCallback, useState } from 'react'
+import { resolveAssetPath } from '../utils/assetPath'
 import './SlideViewer.css'
 
 export default function SlideViewer({ presentation, startIndex = 0, onClose }) {
@@ -102,7 +103,7 @@ function SlideContent({ slide, color }) {
   if (slide.type === 'image') {
     return (
       <img
-        src={slide.src}
+        src={resolveAssetPath(slide.src)}
         alt={slide.caption || `Slide`}
         className="sv-image"
         draggable={false}
@@ -137,7 +138,7 @@ function SlideContent({ slide, color }) {
 
 function ThumbContent({ slide, color }) {
   if (slide.type === 'image') {
-    return <img src={slide.src} alt="" className="sv-thumb-img" draggable={false} />
+    return <img src={resolveAssetPath(slide.src)} alt="" className="sv-thumb-img" draggable={false} />
   }
   return (
     <div className="sv-thumb-ph" style={{ background: color }}>

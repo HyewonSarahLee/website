@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Change base to '/repo-name/' when deploying to a GitHub project page
-// e.g. if your repo is github.com/username/hyewon-website, set base: '/hyewon-website/'
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  // Relative paths keep the built asset URLs working on GitHub Pages
+  // whether you publish from a repo subpath, a custom domain, or `gh-pages`.
+  base: './',
 })

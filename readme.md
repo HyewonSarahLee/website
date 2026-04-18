@@ -1,4 +1,4 @@
-# Hyewon Lee — Portfolio Website
+# Hyewon Lee Portfolio Website
 
 React + Vite portfolio site styled from the ValidateU mood board.
 
@@ -6,29 +6,43 @@ React + Vite portfolio site styled from the ValidateU mood board.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev
 ```
 
-## Deploy to GitHub Pages
+Open `http://localhost:5173`.
 
-1. Create a GitHub repo (e.g. `hyewon-website`)
-2. In `vite.config.js`, set `base: '/hyewon-website/'` (match your repo name)
-3. Push this folder to the repo
-4. Run:
+## GitHub Pages
 
-```bash
-npm run deploy
+This project is set up to work on GitHub Pages:
+
+- React Router uses `HashRouter`, so refreshes do not 404 on static hosting.
+- Vite uses a relative `base`, so built asset paths work from a repo subpath, a custom domain, or a `gh-pages` branch deploy.
+- `.github/workflows/deploy.yml` will build and publish the site on pushes to `master` or `main`.
+
+To deploy with GitHub Actions:
+
+1. Push the repo to GitHub.
+2. In `Settings -> Pages`, set the source to `GitHub Actions`.
+3. Push to `master` or `main`, or run the workflow manually from the Actions tab.
+
+If you prefer the `gh-pages` package instead, `npm run deploy` is still available.
+
+## Slides
+
+Put exported slide images in `public/slides/<folder>/` and reference them from `src/data/presentations.js` like this:
+
+```js
+{ type: 'image', src: 'slides/<folder>/slide-01.png' }
 ```
 
-This runs `vite build` then pushes `dist/` to the `gh-pages` branch.
-GitHub Pages will serve from that branch automatically.
+Root-relative paths like `'/slides/<folder>/slide-01.png'` are also normalized at runtime.
 
-## Colors (mood board)
+## Colors
 
-| Token   | Hex       |
-|---------|-----------|
-| Navy    | `#284b63` |
-| Teal    | `#3c6e71` |
-| Dark    | `#353535` |
-| Gray    | `#d9d9d9` |
-| White   | `#ffffff` |
+| Token | Hex |
+| --- | --- |
+| Navy | `#284b63` |
+| Teal | `#3c6e71` |
+| Dark | `#353535` |
+| Gray | `#d9d9d9` |
+| White | `#ffffff` |

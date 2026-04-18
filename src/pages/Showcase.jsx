@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import SlideViewer from '../components/SlideViewer'
 import presentations from '../data/presentations.js'
+import { resolveAssetPath } from '../utils/assetPath'
 import './Showcase.css'
 
 export default function Showcase() {
@@ -82,7 +83,7 @@ function PresentationCard({ presentation: p, onOpen }) {
               style={{ '--color': p.color }}
             >
               {s.type === 'image'
-                ? <img src={s.src} alt={`Slide ${i + 1}`} />
+                ? <img src={resolveAssetPath(s.src)} alt={`Slide ${i + 1}`} />
                 : <span>{i + 1}</span>
               }
             </button>
@@ -104,7 +105,7 @@ function PresentationCard({ presentation: p, onOpen }) {
 
 function CoverPreview({ slide, color, title }) {
   if (slide.type === 'image') {
-    return <img src={slide.src} alt={`${title} cover`} className="sc-cover-img" />
+    return <img src={resolveAssetPath(slide.src)} alt={`${title} cover`} className="sc-cover-img" />
   }
   if (slide.type === 'embed') {
     return (
